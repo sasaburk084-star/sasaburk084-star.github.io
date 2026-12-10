@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>sasaburk084-star</title>
+<meta name="description" content="Персональный сайт" />
+<style>
+  :root{
+    --bg1:#0b1020; --bg2:#141a33; --accent:#4d6bfe; --accent2:#37e5c8; --text:#e8ecf8; --muted:#9aa4c4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(circle at 20% 20%, #1b2350 0%, var(--bg1) 55%, #05060d 100%);
+    color:var(--text); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px; overflow-x:hidden;
+  }
+  .glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none;z-index:0}
+  .glow.a{width:420px;height:420px;background:var(--accent);top:-120px;left:-120px}
+  .glow.b{width:380px;height:380px;background:var(--accent2);bottom:-140px;right:-120px;opacity:.25}
+  .card{
+    position:relative;z-index:1;max-width:720px;width:100%;text-align:center;
+    background:rgba(255,255,255,.04);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.08);border-radius:24px;
+    padding:56px 40px;box-shadow:0 30px 80px rgba(0,0,0,.5);
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .avatar{
+    width:104px;height:104px;border-radius:50%;margin:0 auto 24px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;
+    box-shadow:0 10px 40px rgba(77,107,254,.5);
+  }
+  h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.lead{color:var(--muted);font-size:clamp(15px,2.2vw,18px);line-height:1.6;margin-bottom:36px}
+  .links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;
+    text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;
+    border:1px solid rgba(255,255,255,.12);color:var(--text);background:rgba(255,255,255,.05);
+  }
+  .btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#6b5cff);border:none;box-shadow:0 8px 30px rgba(77,107,254,.45)}
+  .btn.primary:hover{box-shadow:0 12px 40px rgba(77,107,254,.6)}
+  footer{position:relative;z-index:1;margin-top:36px;color:var(--muted);font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <main class="card">
+    <div class="avatar">S</div>
+    <h1>Привет, я <span>sasaburk084-star</span></h1>
+    <p class="lead">Добро пожаловать на мой персональный сайт. Здесь я собираю свои проекты, эксперименты и идеи.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/sasaburk084-star" target="_blank" rel="noopener">GitHub профиль</a>
+      <a class="btn" href="https://github.com/sasaburk084-star?tab=repositories" target="_blank" rel="noopener">Репозитории</a>
+    </div>
+  </main>
+  <footer>© <span id="y"></span> sasaburk084-star · Built with ❤</footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
